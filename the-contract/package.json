@@ -1,0 +1,71 @@
+{
+    "name": "@prysm-labs/prysm-contract-studio",
+    "version": "0.1.0",
+    "description": "Prysm Labs Contract Studio",
+    "author": "Prysm Labs SL <dev@prysm-labs.com>",
+    "license": "",
+    "private": true,
+    "type": "module",
+    "homepage": "https://prysm-labs.com/",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/prysm-labs/prysm-contract-studio"
+    },
+    "bugs": {
+        "url": "https://github.com/prysm-labs/prysm-contract-studio/issues"
+    },
+    "contributors": [
+        "uri1001 <uri1001@pm.me>"
+    ],
+    "scripts": {
+        "clean": "rm -rf node_modules coverage coverage.json",
+        "coverage": "SOLIDITY_COVERAGE=true npx hardhat coverage",
+        "init": "npx hardhat system setup && npx hardhat compile",
+        "lint:check": "eslint . && solhint '{contracts,tests}/**/*.sol'",
+        "lint:fix": "eslint --fix . && solhint '{contracts,tests}/**/*.sol'",
+        "preclean": "npx hardhat system clean --scope local && npx hardhat clean",
+        "preinit": "cp -n .env.default .env || npm install",
+        "prelint:check": "prettier --check --ignore-path .gitignore '**/*.{js,ts,sol}'",
+        "prelint:fix": "prettier --write --ignore-path .gitignore '**/*.{js,ts,sol}'",
+        "demo:passkey:amoy": "export $(cat .env | grep -v '^#' | xargs) && USE_RIP7212=false USE_HARDCODED_KEYPAIR=false npx hardhat run scripts/demo-passkey.ts --network polygonAmoy",
+        "demo:passkey:amoy:recoverable": "export $(cat .env | grep -v '^#' | xargs) && USE_RIP7212=false USE_HARDCODED_KEYPAIR=true npx hardhat run scripts/demo-passkey.ts --network polygonAmoy",
+        "demo:passkey:amoy:rip7212": "export $(cat .env | grep -v '^#' | xargs) && USE_RIP7212=true USE_HARDCODED_KEYPAIR=false npx hardhat run scripts/demo-passkey.ts --network polygonAmoy",
+        "demo:passkey:amoy:recoverable:rip7212": "export $(cat .env | grep -v '^#' | xargs) && USE_RIP7212=true USE_HARDCODED_KEYPAIR=true npx hardhat run scripts/demo-passkey.ts --network polygonAmoy",
+        "demo:passkey:base": "export $(cat .env | grep -v '^#' | xargs) && USE_RIP7212=false USE_HARDCODED_KEYPAIR=false npx hardhat run scripts/demo-passkey.ts --network baseSepolia",
+        "demo:passkey:base:recoverable": "export $(cat .env | grep -v '^#' | xargs) && USE_RIP7212=false USE_HARDCODED_KEYPAIR=true npx hardhat run scripts/demo-passkey.ts --network baseSepolia",
+        "services:hardhat": "npx hardhat run scripts/services-hardhat.ts --network localhost",
+        "services:sepolia": "npx hardhat run scripts/services-sepolia.ts --network sepolia",
+        "test": "npx hardhat test",
+        "test:base": "FORK_BASE_SEPOLIA=true npx hardhat test",
+        "test:polygon": "FORK_POLYGON_AMOY=true npx hardhat test"
+    },
+    "dependencies": {
+        "@account-abstraction/contracts": "^0.8.0",
+        "@openzeppelin/contracts": "^5.4.0",
+        "@openzeppelin/contracts-upgradeable": "^5.4.0"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.38.0",
+        "@noble/curves": "^2.0.1",
+        "@noble/hashes": "^2.0.1",
+        "@nomicfoundation/hardhat-ignition": "^3.0.3",
+        "@nomicfoundation/hardhat-toolbox-viem": "^5.0.0",
+        "@types/node": "^24.9.1",
+        "base64-js": "^1.5.1",
+        "eslint": "^9.38.0",
+        "eslint-config-prettier": "^10.1.8",
+        "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+        "globals": "^16.4.0",
+        "hardhat": "^3.0.9",
+        "prettier": "^3.6.2",
+        "prettier-plugin-organize-imports": "^4.3.0",
+        "prettier-plugin-solidity": "^2.1.0",
+        "solhint": "^6.0.1",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.46.2",
+        "viem": "^2.38.4"
+    },
+    "overrides": {
+        "glob": "^11.0.0"
+    }
+}

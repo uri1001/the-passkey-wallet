@@ -1,0 +1,28 @@
+# config & keys
+.env
+ENV.txt
+
+# dependencies
+node_modules
+
+# hardhat files
+/cache
+/artifacts
+
+# typechain files
+/typechain
+/typechain-types
+
+# solidity-coverage files
+/coverage
+/coverage.json
+
+# hardhat ignition default folder for deployments against a local node
+ignition/deployments/chain-31337
+
+# misc
+.DS_Store
+*.swp
+*.swo
+*~
+*.bak

@@ -1,0 +1,77 @@
+{
+  "name": "@prysm-labs/prysm-client-studio",
+  "version": "0.1.0",
+  "description": "Prysm Labs Client Studio",
+  "author": "Prysm Labs SL <dev@prysm-labs.com>",
+  "license": "",
+  "private": true,
+  "main": "src/index.ts",
+  "type": "module",
+  "homepage": "https://prysm-labs.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prysm-labs/prysm-client-studio"
+  },
+  "bugs": {
+    "url": "https://github.com/prysm-labs/prysm-client-studio/issues"
+  },
+  "contributors": [
+    "uri1001 <uri1001@pm.me>"
+  ],
+  "scripts": {
+    "setup:env": "bash ./script/env.sh prysm prysm-client-studio development secure -q",
+    "setup:dev": "npm i && bash ./script/env.sh prysm prysm-client-studio development -q",
+    "setup:pre": "npm i && bash ./script/env.sh prysm prysm-client-studio preview",
+    "setup:pro": "npm i && bash ./script/env.sh prysm prysm-client-studio production",
+    "setup:logo": "bash ./script/logo.sh prysm",
+    "clean": "rm -rf .next",
+    "type-check": "tsc --noEmit",
+    "prebuild": "npm run clean",
+    "build": "next build",
+    "build:ci": "npm run type-check && npm run build",
+    "preclient": "npm run clean && npm run setup:env",
+    "client": "cross-env PORT=9001 next dev",
+    "start": "next start",
+    "lint": "eslint .",
+    "lint:ci": "eslint --max-warnings=0 .",
+    "lint:fix": "eslint --fix .",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "prepush": "npm run lint:ci && npm run build:ci"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^13.2.2",
+    "better-auth": "^1.3.28",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.546.0",
+    "next": "15.5.6",
+    "pino": "^9.14.0",
+    "radix-ui": "^1.4.3",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss-animate": "^1.0.7",
+    "viem": "^2.38.3"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.21",
+    "cross-env": "^7.0.3",
+    "dotenv": "^17.2.3",
+    "eslint": "^9.38.0",
+    "eslint-config-next": "15.5.6",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "postcss": "^8.5.6",
+    "prettier": "^3.6.2",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "tailwindcss": "^3.4.18",
+    "typescript": "^5"
+  }
+}

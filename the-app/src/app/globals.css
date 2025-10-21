@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5rem;
+}
+
+html,
+body {
+	max-width: 100vw;
+	overflow-x: hidden;
+}
+
+body {
+	background: var(--background);
+	color: var(--foreground);
+	font-family: Arial, Helvetica, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+* {
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+@layer base {
+	:root {
+		/* ===================================
+		   BASE COLORS (shadcn foundation)
+		   These are core UI colors - don't modify directly
+		   ================================== */
+
+		--background: 0 0% 100%; /* main page background */
+		--foreground: 222.2 84% 4.9%; /* main text color */
+		--card: 0 0% 100%; /* card backgrounds */
+		--card-foreground: 222.2 84% 4.9%; /* text on cards */
+		--popover: 0 0% 100%; /* dropdown/popover backgrounds */
+		--popover-foreground: 222.2 84% 4.9%; /* text in popovers */
+		--primary: 222.2 47.4% 11.2%; /* primary UI color */
+		--primary-foreground: 210 40% 98%; /* text on primary */
+		--secondary: 210 40% 96.1%; /* secondary backgrounds */
+		--secondary-foreground: 222.2 47.4% 11.2%; /* text on secondary */
+		--muted: 210 40% 96.1%; /* muted backgrounds */
+		--muted-foreground: 215.4 16.3% 46.9%; /* muted text */
+		--accent: 210 40% 96.1%; /* accent backgrounds */
+		--accent-foreground: 222.2 47.4% 11.2%; /* text on accents */
+		--destructive: 0 84.2% 60.2%; /* error/delete actions */
+		--destructive-foreground: 210 40% 98%; /* text on destructive */
+		--border: 214.3 31.8% 91.4%; /* default borders */
+		--input: 214.3 31.8% 91.4%; /* input borders */
+		--ring: 222.2 84% 4.9%; /* focus rings */
+
+		/* ===================================
+		   BRAND COLORS
+		   Change these when brand colors arrive!
+		   Currently using neutrals for clean baseline
+		   Usage: bg-brand-primary, text-brand-secondary
+		   ================================== */
+
+		--brand-primary: 222.2 47.4% 11.2%; /* main brand color (currently dark grey) */
+		--brand-primary-foreground: 210 40% 98%; /* text on brand primary */
+		--brand-secondary: 210 40% 96.1%; /* supporting brand color (currently light grey) */
+		--brand-secondary-foreground: 222.2 47.4% 11.2%; /* text on brand secondary */
+		--brand-accent: 210 40% 96.1%; /* tertiary/accent brand color */
+		--brand-accent-foreground: 222.2 47.4% 11.2%; /* text on brand accent */
+
+		/* ===================================
+		   CTA (CALL-TO-ACTION) COLORS
+		   Distinct from brand for conversion buttons
+		   Usage: bg-cta, hover:bg-cta-hover
+		   ================================== */
+
+		--cta: 222.2 47.4% 11.2%; /* CTA button color (currently dark grey) */
+		--cta-foreground: 210 40% 98%; /* text on CTA */
+		--cta-hover: 222.2 47.4% 8%; /* CTA hover state (slightly darker) */
+
+		/* ===================================
+		   FUNCTIONAL COLORS
+		   For user feedback (success, warnings, errors, info)
+		   Usage: bg-success, text-warning, border-error
+		   ================================== */
+
+		--success: 142 71% 45%; /* success states (green) */
+		--success-foreground: 0 0% 100%; /* text on success */
+		--warning: 38 92% 50%; /* warning states (amber) */
+		--warning-foreground: 0 0% 100%; /* text on warning */
+		--info: 217 91% 60%; /* info states (blue) */
+		--info-foreground: 0 0% 100%; /* text on info */
+
+		/* ===================================
+		   SHAPE SYSTEM
+		   Border radius tokens for consistent shapes
+		   Usage: rounded-sm, rounded-lg, rounded-full
+		   ================================== */
+
+		--radius: 0.5rem; /* default radius (8px) */
+		--radius-sm: 0.25rem; /* tight corners (4px) */
+		--radius-md: 0.5rem; /* standard radius (8px) */
+		--radius-lg: 0.75rem; /* card radius (12px) */
+		--radius-xl: 1rem; /* large surfaces (16px) */
+		--radius-2xl: 1.5rem; /* hero elements (24px) */
+		--radius-full: 9999px; /* pills and circles */
+
+		/* ===================================
+		   ELEVATION SYSTEM
+		   Shadow tokens for depth and hierarchy
+		   Usage: shadow-sm, shadow-lg
+		   ================================== */
+
+		--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+		--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+		--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+		--shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+		--shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+	}
+
+	/* ===================================
+	   DARK MODE
+	   All tokens automatically adapt to dark theme
+	   ================================== */
+
+	.dark {
+		/* base colors */
+		--background: 222.2 84% 4.9%;
+		--foreground: 210 40% 98%;
+		--card: 222.2 84% 4.9%;
+		--card-foreground: 210 40% 98%;
+		--popover: 222.2 84% 4.9%;
+		--popover-foreground: 210 40% 98%;
+		--primary: 210 40% 98%;
+		--primary-foreground: 222.2 47.4% 11.2%;
+		--secondary: 217.2 32.6% 17.5%;
+		--secondary-foreground: 210 40% 98%;
+		--muted: 217.2 32.6% 17.5%;
+		--muted-foreground: 215 20.2% 65.1%;
+		--accent: 217.2 32.6% 17.5%;
+		--accent-foreground: 210 40% 98%;
+		--destructive: 0 62.8% 30.6%;
+		--destructive-foreground: 210 40% 98%;
+		--border: 217.2 32.6% 17.5%;
+		--input: 217.2 32.6% 17.5%;
+		--ring: 212.7 26.8% 83.9%;
+
+		/* brand colors (dark mode - adjust when brand colors arrive) */
+		--brand-primary: 210 40% 98%;
+		--brand-primary-foreground: 222.2 47.4% 11.2%;
+		--brand-secondary: 217.2 32.6% 17.5%;
+		--brand-secondary-foreground: 210 40% 98%;
+		--brand-accent: 217.2 32.6% 17.5%;
+		--brand-accent-foreground: 210 40% 98%;
+
+		/* CTA colors (dark mode) */
+		--cta: 210 40% 98%;
+		--cta-foreground: 222.2 47.4% 11.2%;
+		--cta-hover: 210 40% 92%;
+
+		/* functional colors remain the same in dark mode */
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+}
